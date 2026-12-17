@@ -1,0 +1,4 @@
+title: AI 做游戏   /   开发日志 01
+music: resources/music/beat.wav
+crop: [292, 94, 828, 446]
+speech: {engine: melo}

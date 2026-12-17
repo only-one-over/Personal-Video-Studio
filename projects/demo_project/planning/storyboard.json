@@ -1,0 +1,102 @@
+[
+  {
+    "asset": "input/videos/unity.mp4",
+    "source_in": 25.75,
+    "text": "第一次做游戏，就打出了四十七连击。",
+    "crop": [
+      530,
+      94,
+      590,
+      446
+    ],
+    "zoom": 1.075
+  },
+  {
+    "asset": "input/videos/unity.mp4",
+    "source_in": 3.45,
+    "text": "其实，我才刚装好 Unity。",
+    "crop": [
+      0,
+      32,
+      1120,
+      560
+    ],
+    "zoom": 1
+  },
+  {
+    "asset": "input/videos/unity.mp4",
+    "source_in": 11.4,
+    "text": "跟着 AI，先把战斗框架搭了起来。",
+    "crop": [
+      448,
+      94,
+      516,
+      446
+    ],
+    "zoom": 1.075
+  },
+  {
+    "asset": "input/videos/unity.mp4",
+    "source_in": 19.5,
+    "text": "本来只想试试，能不能跑起来。",
+    "crop": [
+      448,
+      94,
+      516,
+      446
+    ],
+    "zoom": 1.075
+  },
+  {
+    "asset": "input/videos/unity.mp4",
+    "source_in": 7.25,
+    "text": "结果一回头，身后全是人。",
+    "crop": [
+      448,
+      94,
+      516,
+      446
+    ],
+    "zoom": 1.075
+  },
+  {
+    "asset": "input/videos/unity.mp4",
+    "source_in": 61.3,
+    "text": "你听，这一刀还差点分量。",
+    "crop": [
+      448,
+      94,
+      516,
+      446
+    ],
+    "zoom": 1.075,
+    "game_gain": 2.25,
+    "hold": 0.65,
+    "music_factor": 0.28
+  },
+  {
+    "asset": "input/videos/unity.mp4",
+    "source_in": 15,
+    "text": "音效和建模，我都刚开始摸索。",
+    "crop": [
+      448,
+      94,
+      516,
+      446
+    ],
+    "zoom": 1.075
+  },
+  {
+    "asset": "input/videos/unity.mp4",
+    "source_in": 36.6,
+    "text": "下一步，先让这把刀听起来更重一点。",
+    "crop": [
+      448,
+      94,
+      516,
+      446
+    ],
+    "zoom": 1.075,
+    "game_gain": 0.92
+  }
+]

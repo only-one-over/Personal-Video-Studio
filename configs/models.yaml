@@ -1,0 +1,9 @@
+speech: models/speech/vits-melo-tts-zh_en
+speed: 1.04
+threads: 4
+vision_url: local
+vision_model: studio
+engine: qwen
+preset: resources/voice_presets/young.wav
+reference: 我刚装好游戏引擎，就被一群小兵围住了。
+seed: 42
