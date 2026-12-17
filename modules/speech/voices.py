@@ -9,6 +9,8 @@ def select(cfg):
     name = cfg.get("engine", "qwen")
     if name not in ("qwen", "breeze", "melo", "auto"):
         raise ValueError("Unknown speech engine " + str(name))
+    if cfg.get("speaker") and (name != "qwen" or cfg.get("design")):
+        raise ValueError("CustomVoice requires engine=qwen and no design")
     allowed = cfg.get("usage") in ("research", "noncommercial")
     if name == "breeze" and not allowed:
         raise PermissionError(
@@ -136,19 +138,22 @@ def speak(text, cfg):
     rate = float(cfg.get("rate", 1))
     if not 0.5 <= rate <= 2:
         raise ValueError("Speech rate must be 0.5–2")
-    if not cfg.get("reference"):
-        raise ValueError("Missing reference transcript")
     with exclusive():
-        if cfg.get("design"):
-            preset = render_voice(
-                cfg["reference"], dict(cfg, emotion=cfg.get("design_emotion", ""))
-            )
+        if cfg.get("speaker"):
+            audio = qwen.custom_voice(text, cfg)
         else:
-            preset = ROOT / cfg["preset"]
-        audio = render_voice(text, cfg, preset.resolve())
+            if not cfg.get("reference"):
+                raise ValueError("Missing reference transcript")
+            if cfg.get("design"):
+                preset = render_voice(
+                    cfg["reference"], dict(cfg, emotion=cfg.get("design_emotion", ""))
+                )
+            else:
+                preset = ROOT / cfg["preset"]
+            audio = render_voice(text, cfg, preset.resolve())
         # Base cloning has no style prompt. Use modest pitch and tempo changes for labelled emotions.
         pitch = 1
-        if name == "qwen" and cfg.get("emotion"):
+        if name == "qwen" and not cfg.get("speaker") and cfg.get("emotion"):
             pitch, tempo = {
                 "开心": (1.035, 1.04),
                 "兴奋": (1.05, 1.07),
